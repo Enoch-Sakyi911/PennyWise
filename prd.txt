@@ -1,0 +1,367 @@
+
+1. Executive Summary
+1.1 Product Vision
+PennyWise is a personal finance tracking web application designed for students and individuals who want to understand where their money goes without complexity or intimidation. Unlike bloated finance apps that require bank connections, investment tracking, and overwhelming dashboards, PennyWise focuses on the fundamentals—quick expense logging, meaningful budgeting, savings goal tracking, and genuine financial awareness. The app works entirely offline, respects user privacy by storing data locally by default, and provides optional cloud sync for users who want access across multiple devices.
+
+1.2 The Unique Value Proposition
+"Financial awareness in thirty seconds or less."
+
+Most finance apps fail because users abandon them after a few weeks. The reason is simple—they require too much effort. Opening an app, navigating to the right screen, filling multiple fields, categorizing correctly, and saving takes a minute or more. Users forget, then feel guilty, then stop using the app entirely.
+
+PennyWise solves this with what we call the Thirty Second Rule. From the moment a user opens the app, they can log a complete transaction and return to their day in under thirty seconds. The dashboard shows exactly what matters—how much they have left to spend today, which budget categories are close to their limits, and what bills are coming due. No graphs that require interpretation. No jargon. No setup marathons.
+
+The unique value is this: PennyWise doesn't try to be the most powerful finance tool. It tries to be the one users actually stick with because it respects their time and attention. A simple app used daily is infinitely more valuable than a complex app used monthly.
+
+1.3 Problem Statement
+Students and young adults want to track their spending and save money, but existing solutions present significant barriers. Spreadsheets require discipline to maintain and offer no visual feedback. Full-featured finance apps feel overwhelming with investment tracking, bank integration, and terminology that assumes financial literacy. Users abandon these tools because entry takes too long, dashboards are confusing, and there is no emotional connection to progress.
+
+PennyWise addresses this by stripping away complexity while preserving what matters—awareness, control, and motivation.
+
+1.4 Product Objectives
+The PennyWise application aims to achieve five primary objectives. First, enable users to log any expense or income in under thirty seconds through a streamlined, minimal-input interface. Second, provide real-time budget tracking that shows remaining amounts without requiring users to calculate or navigate away from the dashboard. Third, motivate saving through visual goal progress that celebrates milestones and shows projected completion dates. Fourth, work completely offline so users never encounter sync errors or connection requirements. Fifth, offer optional couple or household sharing for users who want to track joint expenses without forcing that complexity on single users.
+
+1.5 Success Criteria
+The project will be considered successful when a user can open the app and log an expense in under thirty seconds, when budget progress bars update instantly after transaction entry, when a savings goal shows clear progress toward a target amount and date, when the app functions identically with or without internet connection, and when a user can see at a glance how much they have left to spend today and which budgets are at risk.
+
+2. Product Overview
+2.1 Core Philosophy
+PennyWise is built on three principles that guide every design decision.
+
+Speed over features. Every additional field, button, or screen adds friction. If a feature cannot be accessed and used within two taps from the dashboard, it needs reevaluation. The quick add button is always visible, always ready, and requires only amount and category to save.
+
+Clarity over charts. Visualizations should answer specific questions without interpretation. A progress bar shows how much budget remains. A line shows net worth trending up or down. A list shows upcoming bills. No confusing scatter plots or heat maps.
+
+Privacy by default. User data belongs to the user. The app stores everything locally in the browser. Cloud sync is optional, encrypted, and clearly explained before any data leaves the device.
+
+2.2 Scope
+In Scope
+
+The application will support income and expense tracking with predefined categories. Users can create multiple accounts including cash, bank accounts, and credit cards. Monthly budgets can be set per category with real-time progress tracking. Savings goals allow users to set target amounts and dates with progress visualization. Recurring expenses serve as bill reminders that users mark complete. The dashboard provides an at-a-glance view of today's spending, remaining budget, upcoming bills, and net worth. The app works completely offline with all data stored locally. Optional cloud sync enables multi-device access for users who create accounts. Couples or households can optionally link accounts to share expense tracking.
+
+Out of Scope
+
+The initial version will not include automatic bank transaction import, investment tracking beyond simple manual balance updates, receipt scanning or OCR, multi-currency support, advanced reporting beyond basic spending by category, or any paid features or subscriptions.
+
+2.3 Supported Transaction Types
+The system supports two primary transaction types. Income represents money coming into any account from sources such as paychecks, gifts, refunds, or transfers from external accounts. Expense represents money leaving any account for purchases, bills, subscriptions, or transfers to external accounts. Transfers between accounts within PennyWise are supported as a special transaction type that moves money without affecting net worth.
+
+2.4 Target User Personas
+Solo Student User
+
+Emma is a junior in college with a part-time job on campus. She has a checking account, some cash, and one credit card for emergencies. She wants to track her spending because she always wonders where her money goes by the end of the month. She needs something simple because she doesn't want to learn complicated software. She opens the app when she buys coffee, when she pays for groceries, when she transfers money to savings. She wants to know if she can afford to eat out this weekend. She will abandon any app that takes more than a few seconds to log a transaction.
+
+Couple Sharing Household Expenses
+
+Marcus and Taylor live together and share rent, utilities, and groceries. They each have their own personal spending but need to track shared household expenses together. They want to know who paid for what and whether they are staying within their combined household budget. They don't need full financial visibility into each other's personal accounts, just shared expenses. They want an easy way to log purchases and see whether Marcus or Taylor owes the other money at the end of the month.
+
+3. Functional Requirements
+3.1 User System and Onboarding
+Single-User Mode Without Account
+
+When a user opens PennyWise for the first time, they are immediately placed into single-user mode with no account creation required. All data is stored locally in the browser using IndexedDB. The user sees a blank dashboard with sample data showing how the app works, or they can choose to start fresh. A banner explains that data is stored only on this device and offers the option to create an account for cloud sync and multi-device access. Single-user mode never requires an internet connection.
+
+Optional Account Creation for Cloud Sync
+
+Users who want to access their data across multiple devices or browsers can create an account with email and password. Account creation is offered from the settings screen and never forced during onboarding. When a user creates an account, they choose whether to upload existing local data to the cloud, keep local data separate and start fresh, or merge local data with existing cloud data. Account creation requires an internet connection, but once created, the app continues working offline and syncs when connection returns.
+
+Optional Couple or Household Linking
+
+Two users who both have accounts can choose to link their accounts for shared household expense tracking. This is an explicit, opt-in feature available from the settings screen. When linked, users can see a shared household budget and log transactions that are marked as household expenses. Each user maintains their own personal accounts and personal budgets separately. The linking is symmetrical—both users must approve the link, and either user can break the link at any time. Linked mode requires both users to have cloud sync enabled so data can be shared between their devices.
+
+3.2 Dashboard At-a-Glance View
+The dashboard is the first screen users see after opening the app. It is designed to answer four questions without scrolling or tapping.
+
+Today's Spending
+
+A small card shows how much the user has spent today across all accounts. Below the amount, a comparison shows whether today's spending is above or below the average daily spending for this month. This helps users make decisions about whether they can afford to spend more today.
+
+Remaining Budget for the Month
+
+A progress bar shows overall budget health across all categories. The bar fills from green to yellow to red as spending approaches the total monthly budget. The remaining amount is displayed prominently. If the user has exceeded their total budget, the bar turns red and shows overspent amount.
+
+Upcoming Bills
+
+A short list shows the next three recurring expenses that are due within the next seven days. Each shows the name, amount, and due date. A badge indicates if the bill has been marked paid for this cycle. A link to view all upcoming bills is provided.
+
+Net Worth Snapshot
+
+A simple number shows current net worth calculated as total assets minus total liabilities. A small indicator with an up or down arrow shows change since last month. This gives users a quick sense of whether they are building wealth or losing ground.
+
+Quick Add Button
+
+A floating action button is always visible on the dashboard. Tapping it opens the quick add form without navigating away from the dashboard. The form appears as a modal overlay and requires only amount and category. Description and account are optional with smart defaults.
+
+3.3 Transaction Tracking
+Quick Add Form
+
+The quick add form is designed for speed above all else. It contains four fields presented in order. Amount is the first field, with a numeric keypad that appears automatically. Category is the second field, presented as large buttons for the most common categories including Food, Transport, Entertainment, Shopping, and Bills, with an option to see all categories. Description is the third field, optional and auto-focused only if the user taps into it. Account is the fourth field, defaulting to the account used most recently for similar transactions. A save button completes the transaction. The entire flow, from opening the form to saving, takes experienced users under fifteen seconds.
+
+Full Transaction Form
+
+For users who need more detail, a full transaction form is available from the transactions screen. This form includes all quick add fields plus date picker, tags, optional notes field, and the ability to mark a transaction as recurring or split. The full form is for occasional use when users need to edit past transactions or add detail to important purchases.
+
+Transaction List
+
+All transactions appear in a reverse chronological list showing date, description or category, amount, and account. Income appears in green, expenses in red, transfers in blue. Users can filter by date range, category, account, or search by description. Each transaction can be edited, duplicated, or deleted. Editing preserves the original date and allows users to correct mistakes.
+
+Categories
+
+The application provides a default set of categories including Food, Transport, Housing, Utilities, Entertainment, Shopping, Healthcare, Education, Personal Care, Gifts, Travel, and Uncategorized. Users can add custom categories, edit category names, and delete unused categories. Each category has an optional emoji icon for visual identification. Monthly budgets are set per category.
+
+Multiple Accounts
+
+Users can create multiple accounts to track money in different places. Each account has a name, type, current balance, and optional notes. Account types include Cash, Checking, Savings, Credit Card, and Other. For credit cards, users can optionally set a statement closing date and minimum payment amount. For all accounts, users can manually adjust the current balance when reconciling or when the account balance changes outside of tracked transactions.
+
+Transfers Between Accounts
+
+When money moves from one account to another, such as withdrawing cash from a checking account or transferring to savings, users log this as a transfer transaction. A transfer decreases the balance of the source account and increases the balance of the destination account without affecting net worth. The transfer form asks for source account, destination account, amount, and optional date and description.
+
+3.4 Budgeting
+Monthly Budget Setup
+
+Users can set a monthly budget for each spending category. The budget setup screen shows all categories with current spending, remaining budget, and a field to set or edit the monthly budget amount. For categories with no budget set, the app shows no progress bar but still tracks spending. A total budget section shows the sum of all category budgets and the total spent across all budgeted categories.
+
+Budget Progress Tracking
+
+For each category with a budget, the transaction list and dashboard show a progress bar indicating percentage of budget spent. The bar is green below seventy-five percent, yellow between seventy-five and ninety percent, orange between ninety and one hundred percent, and red above one hundred percent. The remaining budget amount appears next to the bar. When a user approaches or exceeds a budget, a subtle warning appears but does not block transaction entry.
+
+Budget Rollover
+
+Users can optionally enable budget rollover for individual categories. When enabled, unused budget from the previous month adds to the current month's budget. This is useful for categories with irregular spending, such as clothing or gifts, where users might save for a larger purchase over several months. Rollover is disabled by default and must be explicitly enabled per category.
+
+Budget vs Actual Reports
+
+A simple report shows budgeted amount versus actual spending for the current month, with variance displayed as either under budget or over budget. Users can view previous months to track their budgeting accuracy over time.
+
+3.5 Savings Goals
+Creating a Savings Goal
+
+Users can create savings goals for anything they want to save toward. Each goal requires a name, target amount, and optional target date. Examples include Emergency Fund, New Laptop, Vacation, or Down Payment. Users can optionally assign a goal to a specific account, such as a savings account dedicated to that goal, or leave it unassigned to track progress across all accounts.
+
+Goal Progress Visualization
+
+Each goal displays a progress circle showing percentage of target amount saved. Below the circle, the current saved amount and remaining amount appear. If a target date is set, the app shows whether the user is on track, ahead, or behind based on the time remaining and current savings rate. A simple message provides motivation, such as "You're on track to reach your goal by September" or "Increase monthly savings by $20 to reach your goal on time."
+
+Contributing to Goals
+
+Users can manually add contributions to goals or link goals to transactions. When linking a transaction to a goal, such as transferring $100 to a savings account marked for emergency fund, the goal progress updates automatically. Unlinked goals rely on manual contribution entries. The contribution form asks for amount, date, and optional note.
+
+Goal Completion and Celebration
+
+When a user reaches a savings goal, a celebration screen appears with confetti animation and a congratulatory message. The goal moves to a completed goals section where users can view past achievements. Completed goals can be archived or deleted. Users can set a new goal for the same purpose with a higher target.
+
+3.6 Recurring Expenses and Bill Reminders
+Creating Recurring Expenses
+
+Users can set up recurring expenses for regular bills and payments. Each recurring expense requires a name, amount, category, due date or day of month, and frequency. Frequency options include weekly, bi-weekly, monthly, quarterly, and annually. Users can optionally assign the recurring expense to a specific account and add notes.
+
+Bill Reminders List
+
+A dedicated screen shows all upcoming recurring expenses sorted by due date. Each expense shows name, amount, due date, and a checkbox to mark as paid for the current cycle. Overdue bills appear at the top with a warning indicator. Users can tap any expense to edit, skip this occurrence, or delete the recurring series.
+
+Marking Bills as Paid
+
+When a user marks a recurring expense as paid, the app creates a transaction in the transaction list with the current date, amount, category, and account. The user can optionally edit the transaction amount or details before confirming. Marking a bill as paid does not automatically assume the payment happened—it creates a record that the user is responsible for verifying. The next occurrence of the recurring expense moves to the next due date based on the frequency.
+
+Missed Bill Notifications
+
+When the app is opened and a recurring expense is past its due date without being marked paid, a banner appears at the top of the dashboard reminding the user to mark the bill as paid or skip it. The banner remains until the user takes action.
+
+3.7 Net Worth and Financial Picture
+Net Worth Calculation
+
+Net worth is calculated as total assets minus total liabilities. Assets include all cash, checking, savings, and other account balances, plus any manually entered asset values such as the estimated value of a car or valuable possessions. Liabilities include credit card balances and any manually entered loan balances such as student loans or car loans. Investment accounts with manual balance updates are also included in assets.
+
+Manual Asset and Liability Tracking
+
+For assets and liabilities not represented by accounts, users can manually enter values. Examples include a car worth five thousand dollars, student loan balance of fifteen thousand dollars, or a valuable guitar worth one thousand dollars. These manual entries are separate from accounts and are updated by the user as values change.
+
+Net Worth Over Time
+
+A simple line chart shows net worth at the end of each month for the past twelve months. Users can see whether their financial picture is improving, declining, or staying flat. The chart has no complex interactions—users simply see the line and can optionally view exact values by hovering or tapping data points.
+
+Net Worth Projection
+
+Based on the average monthly change in net worth over the past three months, the app projects net worth six months and twelve months into the future. This projection is clearly labeled as an estimate and helps users understand the impact of their current habits.
+
+3.8 Offline Functionality
+Complete Offline Operation
+
+PennyWise is designed as a Progressive Web App that works entirely offline after initial load. All data is stored in the browser using IndexedDB. Every feature—transaction entry, budget tracking, goal progress, recurring expense management—functions identically with or without an internet connection. Users never see sync errors or connection warnings because the app never requires a connection for core functionality.
+
+Local Data Persistence
+
+Transactions, budgets, goals, accounts, and recurring expenses are all saved locally. Data persists across browser sessions and device restarts. Users can clear their local data only through an explicit action in settings or by clearing browser storage through browser tools. The app warns users before any data deletion action.
+
+Optional Cloud Sync
+
+For users who create accounts, cloud sync occurs automatically when an internet connection is available. Sync happens in the background without interrupting user activity. If a user edits the same transaction on two devices before sync occurs, the app presents a conflict resolution screen showing both versions and asking the user which to keep. Conflicts are rare due to the personal nature of finance tracking.
+
+Data Export and Backup
+
+Users can export all their data as a JSON file at any time, regardless of internet connection. The export file can be imported on another device or the same device to restore data. This serves as a manual backup mechanism for users who do not want cloud sync. Export and import are accessible from the settings screen.
+
+3.9 Couple and Household Sharing
+Linking Accounts
+
+When two users both have PennyWise accounts and both enable cloud sync, either user can send a household linking request to the other. The request appears in the recipient's app with an explanation of what linking means—shared household budget, shared household transactions, and no access to personal accounts or budgets. The recipient can accept or decline. If accepted, both users can now see and interact with shared household features.
+
+Household Budget
+
+After linking, both users see an additional budget section for household expenses. The household budget can include categories such as Rent, Groceries, Utilities, and Household Supplies. Both users can set and edit the household budget. Spending against the household budget comes from transactions marked as household expenses.
+
+Shared Household Transactions
+
+When either user logs a transaction, they can mark it as a household expense. The transaction appears in both users' transaction lists with a household icon. Household transactions count against the household budget for both users. The transaction's account remains private—the other user sees only the amount, category, description, and date, not which account was used.
+
+Settlement Tracking
+
+The app tracks how much each user has contributed toward household expenses. For each household transaction, the user who logged it is considered the payer. The other user owes half by default, though users can adjust the split for individual transactions. A settlement balance shows who owes whom and how much. Users can mark a settlement payment as a transaction that reduces the balance.
+
+Unlinking
+
+Either user can break the household link at any time. When the link is broken, household transactions remain in each user's history but become read-only. Household budgets and settlement balances are preserved but no longer updated. Users can re-link later if desired, which restores shared access to the existing household data.
+
+4. Non-Functional Requirements
+4.1 Performance
+The application must load and become interactive within three seconds on average broadband connections and within five seconds on slower connections. The quick add form must open in under one second from tapping the button. Transaction save must complete in under two seconds for local storage. The dashboard must render all cards and progress bars in under one second. The application must remain responsive when handling up to ten thousand transactions.
+
+4.2 Offline Capability
+The application must function completely offline after initial load. No feature may require an internet connection unless explicitly related to cloud sync or account creation. The app must cache all necessary assets including HTML, CSS, JavaScript, and icons using service workers. Users must be able to install the app to their device home screen as a Progressive Web App.
+
+4.3 Privacy and Data Security
+All user data stored locally remains only on the user's device unless the user explicitly creates an account and enables cloud sync. No analytics, crash reporting, or usage tracking may send data to any external server without explicit user consent. If cloud sync is enabled, all data transmitted must be encrypted. User passwords must be hashed using industry-standard algorithms. No third-party services may have access to user data.
+
+4.4 Usability
+The quick add form must be accessible from every screen of the application. All form fields must have clear labels and validation messages. The application must support keyboard navigation for power users. Error messages must explain what went wrong and how to fix it in plain language. The application must provide a dark mode and light mode that respect system preferences by default with manual override.
+
+4.5 Browser Compatibility
+The application must work on the latest two versions of Chrome, Firefox, Safari, and Edge. It must function on both desktop and mobile browsers. On mobile devices, the interface must be touch-friendly with appropriately sized tap targets. On desktop, the interface must be usable with mouse and keyboard.
+
+4.6 Storage Limits
+The application must handle up to one hundred thousand transactions without performance degradation. It must gracefully handle browser storage limits by showing a warning when approaching limits and offering data export and cleanup options. The app must use IndexedDB for main data storage and localStorage for user preferences.
+
+5. User Flows
+5.1 First-Time User Onboarding Flow
+When a user opens PennyWise for the first time, they see a welcome screen explaining the app's philosophy of speed and privacy. The screen offers two options: Start with Sample Data or Start Fresh. If the user chooses sample data, the app loads example transactions, budgets, and goals that demonstrate how features work. The sample data includes notes explaining that this is just an example. If the user chooses to start fresh, all data fields are empty.
+
+After this choice, the user immediately sees the dashboard with either sample data or empty state placeholders. A brief tooltip explains the quick add button and the dashboard cards. The tooltip dismisses after the user performs any action. No account creation is required or requested at this stage. The user can begin logging transactions immediately.
+
+In the background, the app requests notification permissions if the user wants bill reminders. This request is optional and can be deferred. The app also checks if the browser supports service workers for offline functionality and silently enables them if available.
+
+5.2 Daily Transaction Logging Flow
+A user opens the app and sees the dashboard. They tap the quick add floating button. A modal form opens with the amount field focused and the numeric keypad visible on mobile devices. They type the amount, for example fifteen dollars and fifty cents, and tap next. The category selection screen shows large buttons for common categories. They tap Food. The description field appears but they skip it by tapping next. The account field shows the default account, which is correct, so they tap save. The transaction saves, the modal closes, and the dashboard updates instantly showing increased today's spending and decreased remaining budget for the Food category. The entire process takes fifteen seconds.
+
+If the user makes a mistake, they can tap the transaction from the transaction list, edit the incorrect field, and save. The edit updates all affected budgets and dashboard calculations automatically.
+
+5.3 Monthly Budget Setup Flow
+At the beginning of a new month, the user navigates to the budget screen from the navigation menu. The screen shows all spending categories with last month's spending for reference. The user sets a budget for Food by tapping the budget field and entering four hundred dollars. They set Transport at one hundred dollars, Entertainment at eighty dollars, Shopping at one hundred fifty dollars, and leave other categories without budgets. A total budget summary shows the sum of all set budgets.
+
+The user notices that Rent and Utilities are not in the list because those are recurring bills, not discretionary spending categories. The user sets up Rent as a recurring expense instead of a budget category. After saving, the dashboard shows the total remaining budget across all categories. Throughout the month, as the user logs transactions, each category progress bar updates automatically.
+
+5.4 Savings Goal Creation and Tracking Flow
+A user decides to save for a new laptop costing one thousand two hundred dollars. They navigate to the savings screen and tap Create New Goal. They enter Laptop as the name, one thousand two hundred as the target amount, and set a target date six months from now. They optionally assign the goal to their savings account. The app calculates that to reach the goal on time, they need to save two hundred dollars per month.
+
+The user sets up a recurring transaction to transfer two hundred dollars from checking to savings on the first of each month. They mark this transfer as contributing to the Laptop goal. Each month when the transfer occurs, the goal progress circle fills further. If the user gets extra money and contributes an additional fifty dollars in a particular month, the app recalculates the projection and shows that they are ahead of schedule.
+
+When the user reaches the full one thousand two hundred dollars, a celebration screen appears with confetti. The goal moves to completed goals. The user can archive it or set a new goal for something else.
+
+5.5 Bill Reminder Marking Flow
+A user has set up recurring expenses for rent, electricity, and internet. On the first of the month, they open the app and see a banner on the dashboard reminding them that rent is due today. They tap the banner to go to the recurring expenses screen. The rent expense appears at the top with a Mark Paid button.
+
+They tap Mark Paid. A dialog appears showing the rent amount of one thousand dollars and today's date. They confirm. The app creates a transaction for one thousand dollars categorized as Housing from their checking account. The dialog closes and the rent expense now shows as paid for this month. The next occurrence moves to the first of next month.
+
+For variable bills like electricity, the user receives a reminder but the amount is not known until they see the bill. They open the recurring expense, edit the amount for this occurrence to the actual bill amount, then mark as paid. The app creates a transaction with the edited amount. Future occurrences retain the original estimated amount or average of past amounts.
+
+5.6 Couple Household Setup Flow
+Marcus and Taylor both use PennyWise individually for their personal finances. They decide to track household expenses together. Marcus navigates to settings and taps Link Household Account. He enters Taylor's email address and sends an invitation.
+
+Taylor receives a notification in her app when she opens it. The notification explains that Marcus wants to link household accounts and describes what linking means. Taylor accepts. Both users now see a new Household section in their navigation menu.
+
+Marcus creates a household budget with categories for Rent, Groceries, and Utilities. He sets the rent budget to one thousand five hundred dollars. Taylor adds a Utilities category with two hundred dollars. Both can see and edit these budgets.
+
+When Marcus buys groceries for seventy-five dollars, he logs the transaction as usual but also checks the box for Household Expense. The transaction appears in both users' household transaction lists. The household grocery budget decreases by seventy-five dollars. The settlement balance shows that Taylor owes Marcus thirty-seven dollars and fifty cents.
+
+At the end of the month, Taylor sends Marcus fifty dollars via a payment app and marks that settlement in PennyWise as a payment toward the household balance. The settlement balance updates to show Taylor owes twelve dollars and fifty cents, which she will pay next month.
+
+5.7 Offline First Experience Flow
+A user installs PennyWise as a Progressive Web App on their phone while at home with internet. The service worker caches all necessary files. The user then goes on a camping trip where they have no cell service. Throughout the trip, they log every expense using the quick add form. The app works exactly as it does at home—all transactions save locally, budgets update, dashboard shows accurate information.
+
+After returning from the trip, the user connects to Wi-Fi. The app detects the connection and silently syncs any cloud data if the user has an account. If the user is in single-user mode with no account, no sync occurs because all data stays local. The user never sees a sync error or connection warning throughout the entire process.
+
+6. Data Models
+6.1 Transaction
+A transaction represents any movement of money into or out of an account. It contains a unique identifier, type indicating whether it is income, expense, or transfer, amount as a positive decimal number, date, category identifier, optional description, account identifier, optional tags as a list of strings, optional notes, and an optional goal identifier if the transaction contributes to a savings goal. For transfer transactions, source account and destination account replace the standard account field. Each transaction also stores creation timestamp and last modified timestamp.
+
+6.2 Account
+An account represents a place where money lives. It contains a unique identifier, name chosen by the user, type indicating Cash, Checking, Savings, Credit Card, or Other, current balance as a decimal number, optional currency code defaulting to USD, optional notes, and an optional credit card configuration including statement closing date and minimum payment amount if applicable.
+
+6.3 Category
+A category organizes transactions for budgeting and reporting. It contains a unique identifier, name chosen by the user or from defaults, optional emoji icon, and a flag indicating whether the category is system-provided and cannot be deleted. The user can add custom categories, edit names, and delete unused custom categories.
+
+6.4 Budget
+A budget represents a spending limit for a category in a specific month. It contains a unique identifier, category identifier, month and year, budget amount as a decimal number, amount spent so far calculated from transactions, and a rollover flag indicating whether unused budget carries to the next month.
+
+6.5 SavingsGoal
+A savings goal represents a target amount the user wants to save. It contains a unique identifier, name, target amount, optional target date, current saved amount, optional account identifier if the goal is linked to a specific account, creation date, optional completion date, and status indicating Active, Completed, or Archived.
+
+6.6 RecurringExpense
+A recurring expense represents a bill or regular payment that repeats on a schedule. It contains a unique identifier, name, amount, category identifier, optional account identifier, frequency type, due date or day of month, optional notes, and an optional next due date calculated based on the last occurrence. It also stores the last occurrence date and an optional flag for whether the recurring expense is active or paused.
+
+6.7 User
+For users who create accounts, a user record contains a unique identifier, email address, hashed password, optional display name, creation date, last login date, and cloud sync preferences. For users in single-user mode, no user record exists.
+
+6.8 HouseholdLink
+When two users link for household expense tracking, a household link record contains a unique identifier for the link, the user identifiers of both linked users, the date the link was created, and the current settlement balance showing which user owes the other how much. The household link also contains shared budgets and shared transaction references.
+
+6.9 Storage Strategy
+All data models are stored in IndexedDB for the local database. For users with cloud sync, the same data models are mirrored in a cloud database with the user identifier as a partition key. Sync uses a last-modified timestamp to determine which version is newer, with conflict resolution handled through a version number system.
+
+7. Unique Value Proposition Deep Dive
+7.1 Why Most Finance Apps Fail
+Research and user feedback consistently show that finance apps are abandoned within ninety days by the majority of users. The primary reason is not lack of features—it is friction. Users must remember to open the app. They must navigate to the right screen. They must fill multiple fields. They must categorize correctly. They must do this every time they spend money. Each additional second of effort increases the probability of abandonment.
+
+Spreadsheets offer unlimited flexibility but require discipline to maintain. Users forget to log expenses for a week, then face the daunting task of reconstructing a week of spending, then give up. Full-featured apps overwhelm users with charts, metrics, and terminology that assumes financial literacy. Students and young adults do not need to track their investment portfolio diversification. They need to know whether they can afford pizza tonight.
+
+7.2 The Thirty Second Rule
+PennyWise operationalizes simplicity with a measurable standard. From the moment the app opens to the moment the transaction is saved and the user returns to their day, no more than thirty seconds should pass. This is not a marketing claim—it is a design constraint that every feature must satisfy.
+
+Achieving the thirty second rule requires specific design decisions. The quick add button must be accessible from every screen. The amount field must be first and must automatically trigger the numeric keypad. Categories must be large buttons, not dropdowns, so users can tap without precision aiming. Description and account fields must be optional with intelligent defaults that learn from user behavior. No confirmation dialogs after save unless the user has made an error.
+
+7.3 The Emotional Connection
+Beyond speed, PennyWise creates emotional connection through progress visualization. A progress bar moving closer to a goal triggers satisfaction. A budget turning from green to yellow triggers awareness without shame. A net worth line trending upward reinforces positive behavior. These small emotional rewards turn expense logging from a chore into a habit.
+
+The celebration when a savings goal completes is deliberately joyful. Confetti animation, congratulatory message, and the satisfaction of seeing a goal move to completed status provide intrinsic motivation to set the next goal. Users do not save money because the app told them to—they save because the app made it feel good.
+
+7.4 Privacy as a Feature
+In an era of data breaches and surveillance capitalism, privacy is a competitive advantage. PennyWise stores everything locally by default. No account required. No data leaves the device unless the user explicitly chooses cloud sync. This positioning appeals to privacy-conscious users who avoid cloud-based finance apps because they do not trust third parties with their financial data.
+
+The privacy-first approach also has practical benefits. No internet connection means no sync errors, no login screens, no forgotten passwords. The app just works, every time, regardless of connectivity. This reliability builds trust and reduces friction.
+
+8. Edge Cases and Error Handling
+8.1 Transaction Entry Edge Cases
+If a user enters an expense that would exceed the total monthly budget, the app saves the transaction normally but displays a subtle warning on the dashboard that the budget has been exceeded. The warning does not block transaction entry because shaming users does not change behavior.
+
+If a user enters a transaction with the wrong date, they can edit the date from the transaction detail screen. Editing a past date updates all historical reports and budgets for the affected months. The app recalculates budgets for both the original month and the new month.
+
+If a user deletes a transaction by mistake, an undo option appears for five seconds after deletion. After five seconds, the transaction cannot be recovered unless the user has a backup or export file.
+
+8.2 Budget Edge Cases
+If a user sets a budget mid-month, the app calculates the remaining days in the month and suggests a prorated budget amount. The user can accept the suggestion or set their own amount. Transactions from earlier in the month count against the budget if they fall within the same month.
+
+If a user enables rollover for a category, unused budget adds to the next month's budget automatically on the first day of the new month. The rollover amount is clearly visible in the budget setup screen.
+
+If a user deletes a category that has a budget and transaction history, the app prompts the user to reassign all affected transactions to another category. The budget for the deleted category is removed.
+
+8.3 Savings Goal Edge Cases
+If a user sets a target date that is impossible to achieve based on current savings rate, the app shows a warning but allows the goal to be created. The projection shows that the user will need to increase savings to reach the goal on time.
+
+If a user contributes more to a goal than the target amount, the excess is not lost. The goal shows as completed and the excess counts toward the user's next goal if they create one in the same category.
+
+If a user deletes a goal that has associated transactions, the transactions remain but lose their goal association. The user can reassign them to a different goal or leave them unassigned.
+
+8.4 Recurring Expense Edge Cases
+If a user marks a recurring expense as paid but later realizes the payment failed, they can unmark the expense. Unmarking deletes the automatically created transaction and resets the paid status.
+
+If a user skips an occurrence of a recurring expense, the skipped occurrence does not create a
+

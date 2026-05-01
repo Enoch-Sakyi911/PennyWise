@@ -1,0 +1,86 @@
+.accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.account-card { transition: box-shadow var(--transition); }
+.account-card:hover { box-shadow: var(--shadow-md); }
+
+.account-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  margin-bottom: .75rem;
+}
+
+.account-card__icon {
+  width: 40px;
+  height: 40px;
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.account-card__name {
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+.account-card__type {
+  font-size: .78rem;
+  color: var(--color-text-muted);
+  margin-top: .1rem;
+}
+
+.account-card__actions {
+  display: flex;
+  gap: .25rem;
+  margin-left: auto;
+}
+
+.account-card__balance {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.account-card__balance--neg { color: var(--color-danger); }
+
+.account-card__notes {
+  font-size: .8rem;
+  color: var(--color-text-muted);
+  margin-top: .4rem;
+}
+
+/* Icon button used across pages */
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: .9rem;
+  padding: .2rem .3rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.icon-btn:hover { background: var(--color-surface-2); }
+
+/* Checkbox label */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.checkbox-label input[type="checkbox"] {
+  width: auto;
+  cursor: pointer;
+}
+
+/* Recurring paused state */
+.recurring-item--paused { opacity: .6; }

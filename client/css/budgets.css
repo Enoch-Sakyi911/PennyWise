@@ -1,0 +1,24 @@
+.budget-list { list-style: none; }
+
+.budget-item {
+  padding: .9rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.budget-item:last-child { border-bottom: none; }
+
+.budget-item__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: .4rem;
+  font-size: .95rem;
+}
+
+.budget-item__remaining {
+  font-size: .8rem;
+  color: var(--color-text-muted);
+  margin-top: .3rem;
+}
+
+.budget-item__remaining.over { color: var(--color-danger); }
